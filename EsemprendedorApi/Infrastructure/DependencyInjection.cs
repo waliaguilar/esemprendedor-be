@@ -32,7 +32,12 @@ public static class DependencyInjection
         services.AddScoped<ISimpleCardService, SimpleCardService>();
 
         // ── Vercel Blob Storage ───────────────────────────────────────────────
-        services.Configure<VercelBlobSettings>(configuration.GetSection("VercelBlob"));
+        services.Configure<VercelBlobSettings>(settings =>
+        {
+            configuration.GetSection("VercelBlob").Bind(settings);
+            settings.Token = configuration["BLOB_READ_WRITE_TOKEN"] ?? settings.Token;
+            settings.StoreId = configuration["BLOB_GUIA_STORE_ID"] ?? settings.StoreId;
+        });
         services.AddHttpClient<IImageStorageService, VercelBlobStorageService>();
 
         return services;
