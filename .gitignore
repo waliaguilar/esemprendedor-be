@@ -27,6 +27,8 @@ bld/
 project.lock.json
 project.fragment.lock.json
 artifacts/
+packages/
+[Pp]ublish/
 
 # ASP.NET Scaffolding
 ScaffoldingReadMe.txt
@@ -46,6 +48,11 @@ CodeCoverage/
 
 # MSBuild Binary and Structured Log
 *.binlog
+*.cache
+*.log
+*.mdb
+*.pdb
+*.tmp
 
 # MSTest test Results
 [Tt]est[Rr]esult*/
@@ -55,4 +62,12 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
-/EsemprendedorApi/.vs/EsemprendedorApi
+# Visual Studio
+.vs/
+*.suo
+*.rsuser
+*.user
+*.userosscache
+*.sln.docstates
+*.vspscc
+*.vssscc
